@@ -1,0 +1,198 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.edit-profile {
+    padding: $space-2 $space-4;
+    width: 100%;
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1 $space-2;
+    }
+
+    &__back-btn {
+        @include button-as-link;
+        margin-bottom: $space-3;
+    }
+
+    &__container {
+        display: flex;
+        gap: $space-4;
+        width: 100%;
+
+        @include respond-md {
+            flex-direction: column;
+        }
+
+        @include respond-sm {
+            gap: $space-3;
+        }
+    }
+
+    &__left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $space-2;
+
+        .upload-progress-container {
+            width: 100%;
+            margin-top: $space-1;
+        }
+
+        & .edit-profile__avatar-wrapper {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: $radius-full;
+            overflow: hidden;
+            cursor: pointer;
+            transition: .125s linear !important;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            &.uploading {
+                opacity: 0.5;
+            }
+
+            & .edit-profile__avatar-overlay {
+                opacity: 0;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                @include flex-center;
+                @include transition-base;
+                text-align: center;
+                padding: $space-1 0;
+                background-color: hsla($secondary-h, $secondary-s, $secondary-l, 0.8);
+                color: $bg-main;
+                font-size: $font-size-2xl;
+                font-weight: 500;
+                transform: none;
+                animation: none;
+
+                svg {
+                    margin-right: 0;
+                }
+            }
+
+            &:hover .edit-profile__avatar-overlay {
+                opacity: 1;
+                @include transition-base;
+            }
+
+            &:active .edit-profile__avatar-overlay {
+                opacity: 1;
+                @include transition-base;
+                background-color: hsla($text-h, $text-s, $text-l, 1);
+            }
+        }
+    }
+
+    &__bio-counter {
+        font-size: $font-size-xs;
+        color: $text-secondary;
+
+        &.error {
+            color: $error;
+        }
+
+        &.success {
+            color: $success;
+        }
+
+        &.hidden {
+            display: none;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+        width: 100%;
+        max-width: 800px;
+
+        & .edit-profile__group {
+            display: flex;
+            gap: $space-3;
+            width: 100%;
+
+            @include respond-sm {
+                flex-direction: column;
+            }
+        }
+
+        & .edit-profile__row {
+            display: flex;
+            flex-direction: column;
+            gap: $space-1;
+            width: 100%;
+
+            label {
+                font-size: $font-size-sm;
+                font-weight: 500;
+                color: $text-primary;
+
+                span {
+                    color: $error;
+                }
+            }
+
+            .small-text {
+                font-size: $font-size-xs;
+                color: $text-muted;
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                @include input-base;
+                resize: vertical;
+            }
+
+            textarea {
+                min-height: 100px;
+            }
+
+            select {
+                @include input-base;
+                background-color: $bg-surface;
+
+                &.error {
+                    border-color: $error-soft;
+                }
+            }
+        }
+
+        & .edit-profile__actions {
+            display: flex;
+            gap: $space-2;
+            margin-top: $space-2;
+            justify-content: flex-end;
+
+            .edit-profile__save {
+                @include button-primary;
+            }
+
+            @include respond-sm {
+                flex-direction: column;
+                gap: $space-1;
+
+                button {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

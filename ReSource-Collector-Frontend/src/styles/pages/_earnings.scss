@@ -1,0 +1,146 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.earnings {
+    min-height: 100vh;
+    padding: $space-3 $space-4;
+    background: linear-gradient(180deg, $bg-main 0%, color-mix(in srgb, $bg-main 82%, white 18%) 100%);
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1 $space-2;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+        margin: 0;
+    }
+
+    &__hero {
+        @include flex-column(calc($space-1 / 1.5));
+        margin-bottom: $space-3;
+        padding: $space-3;
+        background:
+            radial-gradient(circle at top right, color-mix(in srgb, $secondary-soft 80%, white 20%), transparent 35%),
+            $bg-surface;
+        border-radius: $radius-md;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+
+        h1 {
+            @include heading($font-size-3xl, 700);
+        }
+    }
+
+    &__eyebrow {
+        font-size: $font-size-xs;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: $secondary;
+    }
+
+    &__subtitle {
+        max-width: 52rem;
+        color: $text-secondary;
+        line-height: $line-height-normal;
+    }
+
+    &__range {
+        display: inline-flex;
+        width: fit-content;
+        padding: calc($space-1 / 2) $space-1;
+        border-radius: $radius-full;
+        background: $secondary-soft;
+        color: $secondary;
+        font-size: $font-size-xs;
+        font-weight: 700;
+    }
+
+    &__summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: $space-2;
+        margin-bottom: $space-3;
+
+        @include respond-lg {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include respond-sm {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__summary-card {
+        @include flex-column(calc($space-1 / 1.5));
+        padding: $space-2;
+        border-radius: $radius-md;
+        background: $bg-surface;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+
+        h2 {
+            font-size: $font-size-2xl;
+            color: $primary;
+        }
+
+        &--net {
+            background: linear-gradient(135deg, color-mix(in srgb, $success-soft 75%, white 25%), $bg-surface);
+        }
+
+        &--cut {
+            background: linear-gradient(135deg, color-mix(in srgb, $warning-soft 75%, white 25%), $bg-surface);
+        }
+    }
+
+    &__summary-label {
+        font-size: $font-size-xs;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: $text-muted;
+    }
+
+    &__summary-note {
+        color: $text-secondary;
+        font-size: $font-size-xs;
+    }
+
+    &__formula {
+        margin-bottom: $space-3;
+        padding: $space-2;
+        border-radius: $radius-md;
+        background: $bg-surface;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+
+        p {
+            color: $text-secondary;
+        }
+
+        strong {
+            color: $primary;
+        }
+    }
+
+    &__empty {
+        @include flex-column(calc($space-1 / 1.5));
+        padding: $space-3;
+        border-radius: $radius-md;
+        text-align: center;
+        background: $bg-surface;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+
+        h3 {
+            color: $primary;
+            font-size: $font-size-xl;
+        }
+
+        p {
+            color: $text-secondary;
+        }
+    }
+}

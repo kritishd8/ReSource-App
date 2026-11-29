@@ -1,0 +1,26 @@
+node_modules
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Prisma generated client
+/generated/prisma
+
+# SSL certificates (local development)
+*.pem
+*.key
+
+# Firebase service account key (contains sensitive credentials)
+config/serviceAccountKey.json
+
+# Uploads directory (local file storage)
+uploads/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store

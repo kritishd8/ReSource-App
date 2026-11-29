@@ -1,0 +1,499 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: $bg-surface;
+    border-top: 1px solid $bg-layer;
+    z-index: 1003;
+    
+    // Hide on desktop, show only on mobile/tablet devices
+    display: block;
+    
+    @media (min-width: 1025px) {
+        display: none;
+    }
+
+    &__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $space-1 $space-2;
+        max-width: 100%;
+        height: 70px;
+        position: relative;
+        
+        // Ensure proper spacing for 5 items
+        &.has-5-items {
+            justify-content: space-between;
+        }
+    }
+
+    &__item {
+        @include flex-center;
+        background: none;
+        border: none;
+        padding: $space-1;
+        border-radius: $radius-sm;
+        cursor: pointer;
+        text-decoration: none;
+        color: $text-muted;
+        @include transition-base;
+        position: relative;
+        min-width: 70px;
+        height: 50px;
+
+        &:hover {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &:active {
+            color: $secondary-active;
+            background-color: $primary-soft;
+        }
+
+        &.active {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            
+            &:hover {
+                color: $text-muted;
+                background: none;
+            }
+        }
+    }
+
+    &__icon {
+        width: $font-size-xl;
+        height: $font-size-xl;
+        margin-right: 0;
+    }
+
+    &__label {
+        font-size: $font-size-xs;
+        font-weight: 500;
+        line-height: 1;
+    }
+
+    // Profile specific styles
+    &__profile-wrapper {
+        position: relative;
+    }
+
+    &__profile {
+        &-img {
+            width: $font-size-xl;
+            height: $font-size-xl;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid transparent;
+            @include transition-base;
+
+            &:hover {
+                border-color: $secondary-hover;
+            }
+        }
+    }
+
+    // Create button special styling
+    &__create {
+        background: $secondary;
+        color: $bg-main;
+        border-radius: $radius-full;
+        min-width: 70px;
+        height: 70px;
+        margin-top: -20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+        &:hover {
+            background: $secondary-hover;
+            color: $bg-main;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        &:active {
+            background: $secondary-active;
+            transform: translateY(0);
+        }
+
+        &.disabled {
+            background: $text-disabled;
+            box-shadow: none;
+            transform: none;
+        }
+    }
+
+    // Create Button - Floating design but inline
+    &__create {
+        background: $secondary;
+        color: $bg-main;
+        transform: translateY(-4px);
+        border-radius: $radius-md;
+
+        &:hover {
+            background: $secondary-hover;
+            transform: translateY(-6px);
+        }
+
+        &:active {
+            background: $secondary-active;
+            transform: translateY(-2px);
+        }
+
+        &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: $text-disabled;
+            transform: translateY(0);
+
+            &:hover {
+                transform: translateY(0);
+            }
+        }
+
+        &__icon {
+            margin-right: 0;
+        }
+    }
+
+    // Profile link styling
+    &__profile-link {
+        text-decoration: none;
+
+        &:hover {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &:active {
+            color: $secondary-active;
+            background-color: $primary-soft;
+        }
+
+        &.active {
+            color: $secondary;
+            
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+                height: 4px;
+                background: $secondary;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    // Remove active effect from menu button when sidebar is open
+    &__menu.active {
+        color: $text-muted;
+        
+        &::after {
+            display: none;
+        }
+
+        // Keep hover effects for close button
+        &:hover {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &:active {
+            color: $secondary-active;
+            background-color: $primary-soft;
+        }
+    }
+
+    // Create button special styling
+    &__create {
+        background: $secondary;
+        color: $bg-main;
+        border-radius: $radius-full;
+        min-width: 70px;
+        height: 70px;
+        margin-top: -20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+        &:hover {
+            background: $secondary-hover;
+            color: $bg-main;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        &:active {
+            background: $secondary-active;
+            transform: translateY(0);
+        }
+
+        &.disabled {
+            background: $text-disabled;
+            box-shadow: none;
+            transform: none;
+        }
+    }
+
+    // Profile link styling
+    &__profile-link {
+        text-decoration: none;
+
+        &:hover {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &:active {
+            color: $secondary-active;
+            background-color: $primary-soft;
+        }
+
+        &.active {
+            color: $secondary;
+            
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+                height: 4px;
+                background: $secondary;
+                border-radius: 50%;
+            }
+        }
+    }
+
+    // Remove active effect from menu button when sidebar is open
+    &__menu.active {
+        color: $text-muted;
+        
+        &::after {
+            display: none;
+        }
+
+        // Keep hover effects for close button
+        &:hover {
+            color: $secondary;
+            background-color: $bg-layer;
+        }
+
+        &:active {
+            color: $secondary-active;
+            background-color: $primary-soft;
+        }
+    }
+
+    // Dropdown styles
+    &__dropdown {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        background-color: $bg-surface;
+        border-radius: $radius-sm;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        z-index: 1001;
+        padding: $space-1;
+        min-width: 150px;
+        border: 1px solid $bg-layer;
+
+        &-item {
+            display: flex;
+            align-items: center;
+            padding: $space-1;
+            border-radius: $radius-sm;
+            font-size: $font-size-sm;
+            color: $text-primary;
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            text-decoration: none;
+            @include transition-base;
+
+            &:hover {
+                background-color: $bg-layer;
+            }
+
+            &.logout {
+                color: $error;
+
+                &:hover {
+                    color: $bg-main;
+                    background-color: $error;
+                }
+            }
+        }
+    }
+
+    // Sidebar styles
+    &__sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 70px; // Leave space for bottom nav
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1002;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+    }
+
+    &__sidebar {
+        position: fixed;
+        bottom: 70px; // Position above bottom nav
+        left: 0;
+        right: 0;
+        background-color: $bg-surface;
+        max-height: 70vh; // Limit height to prevent covering entire screen
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+        overflow-y: auto;
+        animation: slideUp 0.3s ease-out;
+        border-top: 1px solid $bg-layer;
+
+        &.closing {
+            animation: slideDown 0.3s ease-out;
+        }
+    }
+
+    // Remove top border from bottom nav when sidebar is open
+    &.menu-open {
+        border-top: none;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(100%);
+        }
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideDown {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(100%);
+        }
+    }
+
+    &__sidebar-header {
+        @include flex-between;
+        padding: $space-2 $space-3;
+        border-bottom: 1px solid $bg-layer;
+
+        h3 {
+            margin: 0;
+            font-size: $font-size-lg;
+            font-weight: 600;
+            color: $primary;
+        }
+    }
+
+    &__sidebar-close {
+        background: none;
+        &:hover {
+            color: $bg-main;
+            background-color: $error;
+        }
+    }
+
+    &__sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        padding: $space-2;
+    }
+
+    &__sidebar-link {
+        display: block;
+        padding: $space-2 $space-3;
+        margin-bottom: $space-1;
+        border-radius: $radius-sm;
+        color: $text-primary;
+        text-decoration: none;
+        font-size: $font-size-md;
+        font-weight: 500;
+        @include transition-base;
+        background: none;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $bg-layer;
+            color: $secondary;
+        }
+
+        &:active {
+            background-color: $primary-soft;
+        }
+
+        &.logout {
+            color: $error;
+
+            &:hover {
+                color: $bg-main;
+                background-color: $error;
+            }
+        }
+    }
+}
+
+// Add padding to body content to account for bottom nav on mobile
+@media (max-width: 1024px) {
+    // Main content areas - always have bottom padding to account for bottom nav
+    .dashboard__content,
+    .page-content,
+    section,
+    main {
+        padding-bottom: 100px !important;
+    }
+    
+    // Dashboard specific adjustments
+    .dashboard {
+        padding-bottom: 100px !important;
+    }
+    
+    .dashboard__listings {
+        padding-bottom: 100px !important; // Changed from 40px to 100px
+    }
+    
+    .dashboard__listing-grid {
+        margin-bottom: 40px;
+    }
+    
+    .dashboard__stats {
+        margin-bottom: 40px; // Changed from 100px to 40px since parent has padding
+    }
+    
+    // Pagination no longer needs special bottom padding since parent sections handle it
+    .pagination {
+        margin-bottom: 20px; // Reduced since parent section has 100px padding
+    }
+    
+    // Specific adjustments for pages with forms and buttons
+    .create-listing__cta,
+    .edit-profile__actions,
+    .listing-view__actions,
+    .dashboard__cta {
+        margin-bottom: 40px; // Reduced since parent sections have 100px padding
+    }
+}

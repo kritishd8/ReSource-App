@@ -1,0 +1,35 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+button {
+    @include button-base;
+    background: $secondary;
+    color: $bg-main;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+        background: $secondary-hover;
+    }
+
+    &:active {
+        background: $secondary-active;
+    }
+
+    svg {
+        margin-right: calc($space-1 / 2);
+    }
+
+    &.btn-primary {
+        @include button-primary;
+    }
+
+    &.btn-secondary {
+        @include button-secondary;
+    }
+
+    &.btn-danger {
+        @include button-danger;
+    }
+}

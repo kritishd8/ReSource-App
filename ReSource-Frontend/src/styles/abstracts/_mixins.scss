@@ -1,0 +1,215 @@
+@use "./variables"as *;
+
+//?  ==== Media Queries ====
+@mixin respond-sm {
+    @media (max-width: $bp-sm) {
+        @content;
+    }
+}
+
+@mixin respond-md {
+    @media (max-width: $bp-md) {
+        @content;
+    }
+}
+
+@mixin respond-lg {
+    @media (max-width: $bp-lg) {
+        @content;
+    }
+}
+
+@mixin respond-xl {
+    @media (max-width: $bp-xl) {
+        @content;
+    }
+}
+
+@mixin respond-custom($bp) {
+    @media (max-width: $bp) {
+        @content;
+    }
+}
+
+//?  ==== Flex Utils ====
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column($gap: null) {
+    display: flex;
+    flex-direction: column;
+
+    @if $gap {
+        gap: $gap;
+    }
+}
+
+//? ==== Typography ====
+@mixin heading($size, $weight: 600) {
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height-tight;
+    color: $primary;
+}
+
+@mixin body-text($size: $font-size-sm) {
+    font-size: $size;
+    line-height: $line-height-normal;
+    color: $text-primary;
+}
+
+// ? ==== Buttons ====
+@mixin button-base {
+    border: none;
+    border-radius: $radius-md;
+    padding: $space-1 $space-3;
+    font-family: $font-family-base;
+    font-size: $font-size-md;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+
+    @include respond-sm {
+        padding: calc($space-2 / 1.5) $space-3;
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background: $secondary;
+    color: $bg-main;
+    transition: .125s linear;
+
+    &:hover {
+        background: $secondary-hover;
+        transition: .125s linear;
+    }
+
+    &:active {
+        background: $secondary-active;
+        transition: .125s linear;
+    }
+}
+
+@mixin button-secondary {
+    @include button-base;
+    background: transparent;
+    color: $secondary;
+    box-shadow: inset 0 0 0 2px $secondary;
+    transition: .125s linear;
+
+    &:hover {
+        background-color: $secondary-hover;
+        color: $bg-main;
+        box-shadow: inset 0 0 0 2px $secondary-hover;
+        transition: .125s linear;
+    }
+
+    &:active {
+        background-color: $secondary-active;
+        color: $bg-main;
+        box-shadow: inset 0 0 0 2px $secondary-active;
+        transition: .125s linear;
+    }
+}
+
+@mixin button-danger {
+    @include button-secondary;
+    color: $error;
+    box-shadow: inset 0 0 0 2px $error;
+
+    &:hover {
+        background-color: $error;
+        box-shadow: inset 0 0 0 2px $error;
+    }
+
+    &:active {
+        background-color: color-mix(in srgb, $error 50%, $error-soft 50%);
+        border-color: color-mix(in srgb, $error 50%, $error-soft 50%);
+        box-shadow: inset 0 0 0 2px $error-soft;
+    }
+}
+
+//? ==== Links ====
+@mixin link-base {
+    font-size: $font-size-sm;
+    color: $text-primary;
+    text-decoration: none;
+    transition: .125s linear;
+
+    &:hover {
+        color: $secondary;
+        transition: .125s linear;
+    }
+
+    &:active {
+        color: $secondary-active;
+        transition: .125s linear;
+    }
+}
+
+@mixin button-as-link {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: $font-size-sm;
+    color: $secondary;
+    text-decoration: none;
+    transition: .125s linear;
+
+    &:hover {
+        background-color: transparent;
+        color: $secondary-hover;
+        transition: .125s linear;
+    }
+
+    &:active {
+        background-color: transparent;
+        color: $secondary-active;
+        transition: .125s linear;
+    }
+}
+
+//?  ==== Forms ====
+@mixin input-base {
+    width: 100%;
+    padding: $space-1;
+    border-radius: $radius-sm;
+    border: 2px solid $primary-soft;
+    font-size: $font-size-sm;
+    color: $text-primary;
+    background: $bg-surface;
+    transition: .125s linear;
+
+    &:focus {
+        transition: .125s linear;
+        outline: none;
+        border-color: $secondary;
+    }
+
+    @include respond-sm{
+        padding: calc($space-2 / 1.5);
+    }
+}
+
+//? ===== Positioning =====
+@mixin absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+//? ==== Transitions ====
+@mixin transition-base {
+    transition: .125s linear;
+}

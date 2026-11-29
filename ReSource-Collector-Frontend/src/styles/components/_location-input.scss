@@ -1,0 +1,99 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.location-input-wrapper {
+    position: relative;
+    width: 100%;
+    z-index: 999;
+
+    .btn-use-location {
+        @include button-as-link;
+        white-space: nowrap;
+        margin: 0;
+        margin-top: $space-1;
+        padding: 0;
+    }
+
+    .location-input-controls {
+        @include flex-between;
+        flex-direction: column;
+        position: relative;
+
+        input {
+            @include input-base;
+            position: relative;
+            z-index: 2;
+        }
+    }
+
+    .input-error {
+        @include body-text($font-size-xs);
+        color: $error;
+        margin-top: calc($space-1 / 2);
+        display: block;
+    }
+
+    .location-loading {
+        @include body-text($font-size-xs);
+        color: $text-secondary;
+        margin-top: calc($space-1 / 2);
+    }
+
+    .location-results {
+        position: relative;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: $bg-surface;
+        border: 1px solid $primary-soft;
+        border-radius: $radius-sm;
+        box-shadow: 0 4px 12px hsla($text-h, $text-s, $text-l, 0.1);
+        max-height: 200px;
+        width: 100%;
+        overflow-y: auto;
+        z-index: 9999;
+
+        li {
+            @include body-text($font-size-sm);
+            padding: $space-1 $space-2;
+            cursor: pointer;
+            transition: background 0.125s linear, color 0.125s linear;
+
+            &:hover,
+            &:focus {
+                background: $secondary-soft;
+                color: $secondary;
+            }
+
+            &:active {
+                background: $secondary-active;
+                color: $bg-main;
+            }
+        }
+
+        // Optional scrollbar styling
+        &::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background: $primary-soft;
+            border-radius: $radius-sm;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: $bg-layer;
+        }
+    }
+
+    @include respond-sm {
+        .location-input-controls {
+            flex-direction: column;
+            gap: $space-1;
+
+            .btn-use-location {
+                margin-left: 0;
+            }
+        }
+    }
+}

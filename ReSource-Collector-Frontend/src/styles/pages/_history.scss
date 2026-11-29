@@ -1,0 +1,108 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Hide History page on desktop, show only on mobile
+@media (min-width: 1025px) {
+    .history__content {
+        display: none;
+    }
+}
+
+.history {
+    &__content {
+        min-height: 100vh;
+        padding: $space-3 $space-2;
+        
+        // Ensure bottom padding for mobile
+        @media (max-width: 1024px) {
+            padding-bottom: 100px !important;
+        }
+    }
+
+    &__listings {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__header {
+        @include flex-center;
+        @include flex-column($gap: $space-1);
+        text-align: center;
+        margin-bottom: $space-4;
+        padding: $space-3;
+        background: $bg-surface;
+        border-radius: $radius-md;
+        border: 1px solid $bg-layer;
+    }
+
+    &__header-icon {
+        width: 3rem;
+        height: 3rem;
+        color: $secondary;
+    }
+
+    &__title {
+        @include heading($font-size-3xl, 600);
+        color: $primary;
+        margin: 0;
+    }
+
+    &__heading {
+        @include heading($font-size-2xl, 600);
+        color: $primary;
+        margin: $space-4 0 $space-2 0;
+        padding-bottom: $space-1;
+        border-bottom: 2px solid $bg-layer;
+    }
+
+    &__empty {
+        @include body-text($font-size-md);
+        color: $text-muted;
+        text-align: center;
+        padding: $space-3;
+        background: $bg-surface;
+        border-radius: $radius-sm;
+        border: 1px solid $bg-layer;
+        margin-bottom: $space-3;
+    }
+
+    &__listing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: $space-2;
+        margin-bottom: $space-3;
+
+        @include respond-sm {
+            grid-template-columns: 1fr;
+            gap: $space-1;
+        }
+    }
+
+    // Mobile specific adjustments
+    @include respond-sm {
+        &__content {
+            padding: $space-2 $space-1;
+        }
+
+        &__header {
+            padding: $space-2;
+            margin-bottom: $space-3;
+        }
+
+        &__title {
+            font-size: $font-size-2xl;
+        }
+
+        &__heading {
+            font-size: $font-size-xl;
+            margin: $space-3 0 $space-2 0;
+        }
+    }
+}
+
+// Hide on desktop, show only on mobile/tablet
+@media (min-width: 1025px) {
+    .history__content {
+        display: none;
+    }
+}

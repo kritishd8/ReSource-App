@@ -1,0 +1,391 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.signup {    
+    padding: $space-2 $space-4;
+
+    @include respond-lg {
+        padding: $space-2;
+    }
+
+    @include respond-sm {
+        padding: $space-1;
+
+        .back-btn__container  {
+            padding-left: $space-1;
+        }
+    }
+
+    &__container {
+        display: flex;
+        padding: $space-1 $space-4;
+        gap: $space-4;
+        align-items: center;
+        justify-content: space-between;
+
+        @include respond-lg {
+            .signup__right {
+                display: none;
+            }
+
+            gap: $space-2;
+        }
+
+        @include respond-sm {
+            padding: $space-1;
+        }
+    }
+
+    &__left {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+    }
+
+    &__title {
+        font-size: $font-size-2xl;
+        font-weight: 600;
+        color: $primary;
+    }
+
+    &__subtitle {
+        font-size: $font-size-xs;
+        color: $text-muted;
+        margin-top: $space-1;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+        width: 100%;
+        max-width: none;
+
+        & .signup__row {
+            display: flex;
+            gap: $space-2;
+            width: 100%;
+
+            &-input__group {
+                display: flex;
+                flex-direction: column;
+                gap: $space-1;
+                width: 100%;
+
+                label {
+                    font-size: $font-size-sm;
+                    font-weight: 500;
+
+                    span {
+                        color: $error;
+                    }
+                }
+
+                .small-text {
+                    font-size: $font-size-xs;
+                    color: $text-muted;
+                }
+
+                select {
+                    @include input-base;
+                    background-color: $bg-surface;
+
+                    &.error {
+                        border-color: $error-soft;
+                    }
+                }
+            }
+
+            @include respond-md {
+                flex-direction: column;
+            }
+
+            input,
+            textarea {
+                @include input-base;
+                background-color: $bg-surface;
+                width: 100%;
+
+                &.error {
+                    border-color: $error-soft;
+                }
+            }
+
+            textarea {
+                min-height: 100px;
+                resize: vertical;
+            }
+
+            &.remember-row {
+                width: 100%;
+
+                .remember-me {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    font-size: $font-size-xs;
+                    cursor: pointer;
+
+                    @include transition-base;
+
+                    &:hover {
+                        color: $secondary;
+                        @include transition-base;
+
+                        input {
+                            border-color: $secondary;
+                        }
+                    }
+
+                    &:active {
+                        color: $secondary-active;
+                        @include transition-base;
+                    }
+                }
+
+                .forgot {
+                    text-align: right;
+                    width: 100%;
+                    font-size: $font-size-xs;
+                    color: $secondary;
+
+                    &:hover {
+                        color: $secondary-hover;
+                    }
+
+                    &:active {
+                        color: $secondary-active;
+                    }
+                }
+            }
+        }
+
+        & .cta-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: $space-1;
+        }
+
+        & .signup__btn {
+            @include button-primary;
+            width: 100%;
+        }
+
+        & .signup__login {
+            font-size: $font-size-xs;
+            color: $text-primary;
+            margin: 0;
+
+            a {
+                color: $secondary;
+                font-size: inherit;
+
+                &:hover {
+                    color: $secondary-hover;
+                }
+
+                &:active {
+                    color: $secondary-active;
+                }
+            }
+
+            @include respond-sm {
+                width: 100%;
+                display: inline;
+                p, a {
+                    width: max-content;
+                }
+            }
+        }
+    }
+
+    &__right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        & .signup__image {
+            width: 100%;
+            max-height: 800px;
+            object-fit: cover;
+            border-radius: $radius-md;
+
+            @include respond-md {
+                max-height: 400px;
+            }
+        }
+    }
+}
+
+.role-select_container {
+    @include flex-center;
+}
+
+.role-select {
+    flex-direction: column;
+    gap: $space-3;
+    max-width: 850px;
+    width: 100%;
+
+    &__back {
+        align-self: flex-start;
+        background: none;
+        border: none;
+        color: $text-primary;
+        cursor: pointer;
+        font-size: $font-size-sm;
+        padding: 0;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &__heading {
+        text-align: center;
+
+        h2 {
+            font-size: $font-size-2xl;
+            color: $primary;
+        }
+    }
+
+    &__options {
+        display: flex;
+        gap: $space-3;
+        width: 100%;
+    }
+
+    &__section {
+        position: relative;
+        flex: 1;
+        height: 440px;
+        border-radius: $radius-md;
+        border: 3px solid transparent;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.125s linear;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transition: all 0.125s linear;
+            background: linear-gradient(to bottom,
+                    hsla($text-h, $text-s, $text-l, 0.1),
+                    hsla($text-h, $text-s, $text-l, 0.7));
+        }
+
+        &:hover {
+            border: 4px solid $secondary;
+
+            &::after {
+                transition: all 0.125s linear;
+                background: linear-gradient(to bottom,
+                        hsla($text-h, $text-s, $text-l, 0.3),
+                        hsla($text-h, $text-s, $text-l, 0.8));
+            }
+        }
+
+        &.active {
+            border: 10px solid $secondary;
+            transition: all 0.125s linear;
+
+            &::after {
+                content: "";
+                transition: 0.125s linear;
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to bottom,
+                        hsla($secondary-h, $secondary-s, $secondary-l, 0.1),
+                        hsla($secondary-h, $secondary-s, $secondary-l, 0.7));
+            }
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        bottom: $space-3;
+        left: 50%;
+        transform: translateX(-50%) !important;
+        z-index: 2;
+        text-align: center;
+
+        p {
+            color: $bg-main;
+            font-size: $font-size-lg;
+            font-weight: 600;
+        }
+    }
+
+    &__cta {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        .signup__btn {
+            width: 100%;
+            max-width: 900px;
+        }
+    }
+
+    @include respond-md {
+        &__options {
+            flex-direction: column;
+        }
+
+        &__section {
+            height: 260px;
+        }
+    }
+}
+
+.input-error {
+    font-size: $font-size-xs;
+    color: $error;
+}
+
+input:focus {
+    outline: none;
+}
+
+.signup__btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+        width: 100%;
+        padding-right: 42px;
+    }
+}
+
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    color: $text-primary;
+    @include transition-base;
+
+    &:hover {
+        @include transition-base;
+        background: none;
+        color: $text-secondary;
+    }
+}

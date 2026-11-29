@@ -1,0 +1,217 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.listing-view {
+    padding: $space-3 $space-4;
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1 $space-2;
+    }
+
+    &__container {
+        display: flex;
+        gap: $space-4;
+        align-items: flex-start;
+
+        @include respond-lg {
+            flex-direction: column;
+        }
+
+        @include respond-sm {
+            gap: $space-2;
+        }
+    }
+
+    /* LEFT */
+    &__left {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+        width: 100%;
+    }
+
+    &__main-image {
+        width: 100%;
+        height: 420px;
+        background: $bg-layer;
+        border-radius: $radius-md;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @include respond-md {
+            height: 300px;
+        }
+    }
+
+    &__carousel {
+        display: flex;
+        gap: $space-1;
+        overflow-x: auto;
+
+        align-items: center;
+
+        img {
+            width: 100%;
+            height: 100%;
+            max-height: 120px;
+            max-width: 120px;
+            object-fit: cover;
+            border-radius: $radius-sm;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: 0.125s linear;
+
+            &:hover {
+                border-color: $secondary-soft;
+            }
+
+            &.active {
+                border-color: $secondary;
+            }
+
+            @include respond-sm {
+                max-width: 100px;
+                max-height: 100px;
+            }
+        }
+    }
+
+    /* RIGHT */
+    &__right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        @include respond-lg {
+            width: 100%;
+        }
+    }
+
+    h1 {
+        font-size: $font-size-3xl;
+        font-weight: 600;
+        color: $primary;
+    }
+
+    &__category {
+        margin: 0;
+        font-size: $font-size-xs;
+        color: $text-muted;
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+
+        svg {
+            margin-right: 0;
+        }
+    }
+
+    &__meta {
+        font-size: $font-size-xs;
+        color: $text-secondary;
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+
+        svg {
+            margin-right: 0;
+        }
+
+        a {
+            font-size: inherit;
+            color: $secondary;
+            display: flex;
+            align-items: center;
+
+            &:hover {
+                color: $secondary-hover;
+            }
+
+            &:active {
+                color: $secondary-active;
+            }
+
+            svg {
+                margin-right: calc($space-1 / 2);
+            }
+        }
+
+        &-bullet {
+            font-size: 8px;
+        }
+    }
+
+    &__price {
+        font-size: $font-size-2xl;
+        font-weight: 600;
+        color: $primary;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: calc($space-1 / 3);
+
+        &-unit {
+            font-size: $font-size-md;
+            color: $text-secondary;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: calc($space-1 / 2);
+
+            .for {
+                font-size: $font-size-sm;
+                color: $text-muted;
+                font-weight: 400;
+            }
+        }
+    }
+
+    &__description {
+        font-size: $font-size-sm;
+        color: $text-primary;
+        line-height: $line-height-normal;
+        font-weight: 400;
+    }
+
+    &__section {
+
+        h4 {
+            font-size: $font-size-md;
+            font-weight: 600;
+            color: $text-primary;
+            margin-bottom: 0.25rem;
+        }
+
+        p {
+            font-size: $font-size-sm;
+            color: $text-secondary;
+            font-weight: 400;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: $space-1;
+
+        button {
+            width: 100%;
+        }
+
+        @include respond-md {
+            flex-direction: column;
+            justify-content: center;
+        }
+    }
+}

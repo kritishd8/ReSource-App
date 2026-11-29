@@ -1,0 +1,239 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.profile {
+    padding: $space-2 $space-4;
+
+    .dashboard__alert {
+        margin-bottom: $space-3;
+        border-radius: $radius-md;
+
+        button {
+            padding: 0;
+        }
+    }
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1 $space-2;
+    }
+
+    &__back-btn {
+        @include button-as-link;
+        margin-bottom: $space-3;
+    }
+
+    &__header {
+        display: flex;
+        gap: $space-4;
+        align-items: center;
+        margin-bottom: $space-4;
+
+        @include respond-md {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: $space-2;
+        }
+
+        @include respond-sm {
+            margin-bottom: $space-3;
+        }
+    }
+
+    &__avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: $radius-full;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        @include respond-sm {
+            width: 100%;
+        }
+
+        &-location,
+        &-joined-date {
+            svg {
+                margin-right: 0;
+            }
+        }
+
+        & .profile__name {
+            font-size: $font-size-2xl;
+            font-weight: 600;
+            color: $primary;
+
+            svg {
+                margin-left: calc($space-1 / 2);
+            }
+        }
+
+        & .profile__joined {
+            font-size: $font-size-sm;
+            color: $text-secondary;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: calc($space-1 / 1.5);
+
+            p {
+                margin: 0;
+            }
+
+            & .profile__meta-bullet {
+                color: $text-secondary;
+                transform: scale(0.7) !important;
+
+                @include respond-sm {
+                    display: none;
+                }
+            }
+
+            @include respond-sm {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        & .profile__edit-btn {
+            @include button-primary;
+            width: max-content;
+
+            @include respond-lg {
+                width: 100%;
+            }
+        }
+    }
+
+    &__section {
+        margin-bottom: $space-4;
+
+        &-title {
+            font-size: $font-size-xl;
+            font-weight: 600;
+            color: $primary;
+            margin-bottom: $space-2;
+        }
+
+        &-vehicle-information {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: $font-size-sm;
+            color: $text-primary;
+            gap: $space-1;
+
+            p {
+                margin: 0;
+            }
+
+            strong {
+                font-weight: 600;
+            }
+        }
+
+        .pagination {
+            margin-top: $space-2;
+        }
+    }
+
+    &__waste-categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-1;
+
+        .category--pill {
+            padding: calc($space-1 / 2) $space-1;
+            background-color: $bg-dark;
+            border-radius: $radius-sm;
+
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    &__documents {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $space-1;
+
+        &-item {
+            padding: calc($space-1 / 2) $space-1;
+            background-color: $bg-dark;
+            border-radius: $radius-sm;
+
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    &__bio,
+    &__placeholder {
+        max-width: 70ch;
+        font-size: $font-size-sm;
+        color: $text-primary;
+    }
+
+    &__bio {
+        &-h4 {
+            font-size: $font-size-xs;
+            font-weight: 600;
+            color: $text-secondary;
+            text-transform: uppercase;
+            margin-bottom: $space-1;
+        }
+
+        &-extend {
+            text-transform: capitalize;
+            font-size: $font-size-sm;
+            margin: 0;
+            margin-bottom: calc($space-1);
+
+            svg {
+                margin-right: 0;
+            }
+        }
+    }
+
+    &__social-icons {
+        display: flex;
+        gap: $space-1;
+        align-items: center;
+        margin-top: $space-1;
+        color: $text-primary;
+
+        svg {
+            height: $font-size-md;
+        }
+    }
+
+    &__btns {
+        display: flex;
+        gap: $space-1;
+
+        @include respond-sm {
+            flex-direction: column;
+        }
+    }
+}
+
+.collector-impact__summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: $space-2;
+}

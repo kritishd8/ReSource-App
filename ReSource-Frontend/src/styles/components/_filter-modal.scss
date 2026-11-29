@@ -1,0 +1,303 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.filter-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: hsla($text-h, $text-s, $text-l, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: $space-2;
+}
+
+.filter-modal {
+    background: $bg-surface;
+    border-radius: $radius-md;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 8px 32px hsla($primary-h, $primary-s, $primary-l, 0.18);
+
+    hr {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    // ── Header ────────────────────────────────────────────────────────
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $space-2;
+        flex-shrink: 0;
+    }
+
+    &__title {
+        font-size: $font-size-lg;
+        font-weight: 700;
+        color: $primary;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+
+        .hugeicons-icon {
+            width: 1.1em !important;
+            height: 1.1em !important;
+            margin-right: 0 !important;
+        }
+    }
+
+    &__close {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: $text-muted;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc($space-1 / 2);
+        border-radius: $radius-sm;
+        transition: 0.125s linear;
+
+        &:hover {
+            color: $error;
+            background: $error-soft;
+            transition: 0.125s linear;
+        }
+
+        .hugeicons-icon {
+            width: 1.1em !important;
+            height: 1.1em !important;
+            margin: 0 !important;
+        }
+    }
+
+    // ── Body ──────────────────────────────────────────────────────────
+    &__body {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+
+        // Scrollbar styling
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+        &::-webkit-scrollbar-track {
+            background: $bg-layer;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: $primary-soft;
+            border-radius: $radius-full;
+        }
+    }
+
+    // ── Section ───────────────────────────────────────────────────────
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+        padding: $space-2;
+    }
+
+    &__section-title {
+        font-size: $font-size-sm;
+        font-weight: 600;
+        color: $text-primary;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+
+        .hugeicons-icon {
+            width: 1em !important;
+            height: 1em !important;
+            color: $text-muted;
+            margin-right: 0 !important;
+        }
+    }
+
+    &__section-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: $secondary;
+        color: $bg-surface;
+        font-size: 0.7rem;
+        font-weight: 700;
+        border-radius: $radius-full;
+        min-width: 1.4em;
+        height: 1.4em;
+        padding: 0 0.3em;
+        line-height: 1;
+        margin-left: calc($space-1 / 4);
+    }
+
+    // ── Sort buttons ──────────────────────────────────────────────────
+    &__sort-btns {
+        display: flex;
+        gap: $space-1;
+
+        .btn {
+            flex: 1;
+            font-size: $font-size-xs;
+            padding: calc($space-1 / 1.25) $space-1;
+
+            .hugeicons-icon {
+                width: 1em !important;
+                height: 1em !important;
+            }
+        }
+
+        @include respond-sm {
+            flex-direction: column;
+        }
+    }
+
+    // ── Price range ───────────────────────────────────────────────────
+    &__price-range {
+        display: flex;
+        align-items: center;
+        gap: $space-1;
+    }
+
+    &__price-input {
+        @include input-base;
+        font-size: $font-size-sm;
+        flex: 1;
+        width: 0;
+
+        // Hide number spin arrows
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        -moz-appearance: textfield;
+    }
+
+    &__price-sep {
+        color: $text-muted;
+        font-size: $font-size-sm;
+        flex-shrink: 0;
+    }
+
+    // ── Categories ────────────────────────────────────────────────────
+    &__categories {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc($space-1 / 2);
+
+        @include respond-sm {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__cat-label {
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+        font-size: $font-size-xs;
+        color: $text-secondary;
+        cursor: pointer;
+        padding: calc($space-1 / 1.5) $space-1;
+        border-radius: $radius-sm;
+        border: 2px solid $bg-layer;
+        background: $bg-main;
+        transition: 0.125s linear;
+        user-select: none;
+
+        &:hover {
+            border-color: $primary-soft;
+            background: $bg-layer;
+            transition: 0.125s linear;
+        }
+
+        &--active {
+            color: $secondary;
+            background: $secondary-soft;
+            border-color: color-mix(in srgb, $secondary 35%, transparent 65%);
+            font-weight: 600;
+
+            &:hover {
+                background: color-mix(in srgb, $secondary-soft 85%, $bg-layer 15%);
+            }
+        }
+
+        // Native checkbox styling
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 15px !important;
+            height: 15px !important;
+            min-width: 15px !important;
+            border-radius: 4px !important;
+            border: 2px solid $primary-soft !important;
+            background: $bg-surface;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: 0.125s linear;
+            padding: 0 !important;
+            margin: 0 !important;
+
+            &:checked {
+                background-color: $secondary !important;
+                border-color: $secondary !important;
+                transition: 0.125s linear;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 3px;
+                    top: 0.5px;
+                    width: 5px;
+                    height: 8px;
+                    border: solid white;
+                    border-width: 0 2px 2px 0;
+                    transform: rotate(45deg);
+                }
+            }
+        }
+    }
+
+    // ── Footer ────────────────────────────────────────────────────────
+    &__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $space-1;
+        padding: $space-2;
+        flex-shrink: 0;
+
+        @include respond-sm {
+            flex-direction: column-reverse;
+
+            .btn {
+                width: 100%;
+            }
+        }
+    }
+
+    &__clear-btn {
+        font-size: $font-size-sm;
+        padding: calc($space-1 / 1.25) $space-2;
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    }
+
+    &__apply-btn {
+        font-size: $font-size-sm;
+        padding: calc($space-1 / 1.25) $space-2;
+    }
+}

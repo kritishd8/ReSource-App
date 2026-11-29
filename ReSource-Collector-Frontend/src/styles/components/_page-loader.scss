@@ -1,0 +1,26 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.page-loader {
+    position: fixed;
+    inset: 0;
+    background: $bg-main;
+    z-index: 9999;
+
+    @include flex-center;
+}
+
+.spinner {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 6px solid $primary-soft;
+    border-top: 6px solid $secondary;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

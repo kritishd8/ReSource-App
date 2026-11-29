@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.recycler-onboarding {
+    padding: $space-2 $space-4;
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+        max-width: 100%;
+        margin: auto;
+    }
+
+    &__row {
+        display: flex;
+        gap: $space-2;
+
+        @include respond-md {
+            flex-direction: column;
+        }
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+        width: 100%;
+
+        label {
+            font-size: $font-size-sm;
+            font-weight: 500;
+            
+            span {
+                color: $error;
+            }
+        }
+
+        input {
+            @include input-base;
+            background: $bg-surface;
+
+            &.error {
+                border-color: $error-soft;
+            }
+        }
+    }
+
+    &__cta {
+        display: flex;
+        justify-content: flex-end;
+
+        button {
+            @include button-primary;
+            min-width: 240px;
+        }
+    }
+
+    &__pending {
+        background: $warning-soft;
+        padding: $space-3;
+        border-radius: $radius-sm;
+        text-align: center;
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+/* Reuse image grid from create listing */
+.image-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .image-box {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border: 2px dashed $secondary;
+        border-radius: $radius-sm;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: $font-size-xs;
+        text-align: center;
+        padding: 8px;
+
+        .remove-btn {
+            position: absolute;
+            inset: 0;
+            background: $error;
+            color: $bg-main;
+            opacity: 0;
+        }
+
+        &:hover .remove-btn {
+            opacity: 1;
+        }
+    }
+
+    .add-image {
+        cursor: pointer;
+        background: $bg-main;
+
+        &:hover {
+            background: $secondary;
+            color: $bg-main;
+        }
+    }
+}

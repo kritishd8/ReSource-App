@@ -1,0 +1,33 @@
+@use "../abstracts/variables"as *;
+
+body {
+    font-family: $font-family-base;
+    color: $text-primary;
+}
+
+h1,
+h2,
+h3 {
+    font-family: $font-family-base;
+    color: $primary;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: $space-2;
+}
+
+button,
+a,
+input {
+    font-family: $font-family-base;
+}
+
+svg.fa-dolly-custom {
+    box-sizing: content-box;
+    display: var(--fa-display, inline-block);
+    overflow: visible;
+    vertical-align: -0.125em;
+    width: var(--fa-width, 1.25em);
+    color: inherit;
+}

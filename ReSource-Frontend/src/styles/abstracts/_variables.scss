@@ -1,0 +1,116 @@
+//?  ===== Brand / Primary ===== 
+//     Intended Use:
+//     - Section headers
+//     - Page titles
+//     - Icons
+//     - Strong emphasis
+//   ===========================
+
+$primary-h: 174;
+$primary-s: 100%;
+$primary-l: 21%;
+
+$primary: hsl($primary-h, $primary-s, $primary-l);
+$primary-hover: hsl($primary-h, $primary-s, 26%);
+$primary-active: hsl($primary-h, $primary-s, 18%);
+$primary-soft: hsl($primary-h, 45%, 80%); // layered backgrounds
+
+//?  ===== Secondary / Action ===== 
+//     Intended Use:
+//     - Buttons
+//     - Links
+//     - CTAs
+//   ==============================
+$secondary-h: 174;
+$secondary-s: 100%;
+$secondary-l: 29%;
+
+$secondary: hsl($secondary-h, $secondary-s, $secondary-l);
+$secondary-hover: hsl($secondary-h, $secondary-s, 22%);
+$secondary-active: hsl($secondary-h, $secondary-s, 20%);
+$secondary-soft: hsl($secondary-h, 45%, 88%);
+
+//?  ========= Texts =========== 
+//     Intended Use:
+//     - Long content
+//     - Secondary Info
+//     - Helper text
+//     - Placeholders
+//   ===========================
+$text-h: 210;
+$text-s: 29%;
+$text-l: 24%;
+
+$text-primary: hsl($text-h, $text-s, $text-l);
+$text-secondary: hsl($text-h, 18%, 40%); // less eye-catching
+$text-muted: hsl($text-h, 12%, 55%);
+$text-disabled: hsl($text-h, 10%, 70%);
+
+//?  ====== Backgrounds ======== 
+//     Intended Use:
+//     - Page background
+//     - Cards
+//     - Panels
+//     - Sections
+//   ===========================
+$bg-h: 174;
+$bg-s: 33%;
+$bg-l: 94%;
+
+$bg-main: hsl($bg-h, $bg-s, $bg-l);
+$bg-surface: hsl($bg-h, 30%, 98%); // cards
+$bg-layer: hsl($bg-h, 25%, 91%);   // layered elements
+$bg-dark: hsl($bg-h, 20%, 88%);
+
+
+//?  ====== Status Colors ======== 
+// 
+//   =============================
+$success: hsl(145, 63%, 42%);
+$success-soft: hsl(145, 63%, 90%);
+$warning: hsl(38, 92%, 50%);
+$warning-soft: hsl(38, 92%, 90%);
+$error: hsl(0, 72%, 51%);
+$error-soft: hsl(0, 72%, 85%);
+$info: hsl(210, 90%, 56%);
+
+//?  === Spacing Normalization === 
+// 
+//   =============================
+$space-1: 0.75rem;  // 12px
+$space-2: 1.5rem;   // 24px
+$space-3: 2rem;     // 32px
+$space-4: 4rem;     // 64px
+
+//?  ==== Radius Normalization === 
+// 
+//   =============================
+$radius-sm: 0.5rem;   // 8px
+$radius-md: 0.75rem;  // 12px
+$radius-full: 9999px;
+
+//?  ======== Typography ========= 
+// 
+//   =============================
+$font-family-base: "Bricolage Grotesque", system-ui, sans-serif;
+
+$font-size-xs: 0.875rem;  // 14px (helper text)
+$font-size-sm: 1rem;      // 16px (body)
+$font-size-md: 1.125rem;  // 18px (subtitles)
+$font-size-lg: 1.25rem;   // 20px (form labels)
+$font-size-xl: 1.375rem;  // 22px (nav, small headings)
+$font-size-2xl: 1.75rem;  // 28px (section headings)
+$font-size-3xl: 2rem;     // 32px (page titles)
+$font-size-hero: 5rem;    // 80px (landing hero)
+
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-loose: 1.75;
+
+//?  ======== Breakpoints ========= 
+// 
+//   ==============================
+$bp-sm: 600px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

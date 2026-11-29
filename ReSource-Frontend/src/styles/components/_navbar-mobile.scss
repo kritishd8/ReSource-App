@@ -1,0 +1,133 @@
+// Mobile sidebar styles for moderator navbar
+// These styles only apply to the moderator variant on mobile devices
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+// Mobile menu button
+.navbar__mobile-menu {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: $space-1;
+    min-width: 46px;
+    border-radius: $radius-sm;
+    color: $text-primary;
+    @include transition-base;
+
+    &:hover {
+        background-color: $bg-layer;
+    }
+
+    svg {
+        width: $font-size-lg;
+        height: $font-size-lg;
+        margin: 0;
+    }
+}
+
+// Mobile sidebar overlay
+.navbar__sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+// Mobile sidebar
+.navbar__sidebar {
+    position: relative;
+    background-color: $bg-surface;
+    width: 100vw;
+    height: 100vh;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    animation: slideIn 0.3s ease-out;
+
+    &.closing {
+        animation: slideOut 0.3s ease-out;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+// Sidebar header
+.navbar__sidebar-header {
+    @include flex-between;
+    padding: $space-2 $space-3;
+    border-bottom: 1px solid $bg-layer;
+
+    h3 {
+        margin: 0;
+        font-size: $font-size-lg;
+        font-weight: 600;
+        color: $primary;
+    }
+}
+
+.navbar__sidebar-close {
+    background: none;
+    border: none;
+    font-size: $font-size-2xl;
+    cursor: pointer;
+    color: $text-muted;
+    padding: $space-1;
+    min-width: 52px;
+    line-height: 1;
+    border-radius: $radius-sm;
+    @include transition-base;
+
+    &:hover {
+        background-color: $bg-layer;
+        color: $text-primary;
+    }
+}
+
+// Sidebar navigation
+.navbar__sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: $space-2;
+}
+
+.navbar__sidebar-link {
+    display: block;
+    padding: $space-2 $space-3;
+    margin-bottom: $space-1;
+    border-radius: $radius-sm;
+    color: $text-primary;
+    text-decoration: none;
+    font-size: $font-size-md;
+    font-weight: 500;
+    @include transition-base;
+
+    &:hover {
+        background-color: $bg-layer;
+        color: $secondary;
+    }
+
+    &:active {
+        background-color: $primary-soft;
+    }
+}

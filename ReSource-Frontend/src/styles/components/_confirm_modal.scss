@@ -1,0 +1,75 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.confirm-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: hsla($text-h, $text-s, $text-l, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.confirm-modal {
+    background: $bg-layer;
+    border-radius: $radius-md;
+    padding: $space-3;
+    width: 100%;
+    max-width: 550px;
+
+    h3 {
+        font-size: $font-size-lg;
+        margin-bottom: $space-1;
+    }
+
+    &__content {
+        margin-bottom: $space-3;
+
+        p {
+            color: $text-secondary;
+        }
+    }
+
+    &__pricing {
+        @include flex-column(calc($space-1 / 1.5));
+        background: $bg-surface;
+        border-radius: $radius-sm;
+        padding: $space-2;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+
+        &-row {
+            @include flex-between;
+            gap: $space-1;
+            color: $text-secondary;
+
+            strong {
+                color: $primary;
+            }
+        }
+
+        &-row--total {
+            padding-top: calc($space-1 / 1.5);
+            margin-top: calc($space-1 / 2);
+            border-top: 1px solid $bg-dark;
+            font-size: $font-size-md;
+            color: $primary;
+        }
+
+        &-meta {
+            font-size: $font-size-xs;
+            color: $text-muted;
+            margin: 0;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: space-between;
+        gap: $space-1;
+
+        button {
+            width: 100%;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Override back button spacing for search page to match admin layout
+.dashboard__listings {
+    .back-btn__container {
+        padding-bottom: $space-2; // Reduce from $space-4 to match admin layout
+        
+        @include respond-md {
+            padding-bottom: $space-1;
+        }
+    }
+}

@@ -1,0 +1,151 @@
+/* Recycler Onboarding _recycler-onboarding.scss */
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    max-width: 400px;
+}
+
+input {
+    padding: 0.5rem;
+    border: 1px solid $text-primary;
+    border-radius: $radius-sm;
+}
+
+select.select {
+    appearance: none;
+
+    option {
+        color: $text-primary;
+        
+        &:hover,
+        &:checked,
+        &:active,
+        &:focus {
+            background-color: $primary !important;
+            color: white !important;
+        }
+    }
+}
+
+/* Native select dropdown styling */
+select {
+    option {
+        &:hover,
+        &:checked,
+        &:active,
+        &:focus {
+            background-color: $primary !important;
+            color: white !important;
+        }
+    }
+    
+    /* Force override browser default hover colors */
+    &:hover option:hover,
+    &:focus option:hover,
+    &:active option:hover {
+        background-color: $primary !important;
+        color: white !important;
+    }
+    
+    /* Vendor-specific attempts to override hover */
+    &::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+    }
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    padding: calc($space-1 / 2) !important;
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 4px !important;
+    margin-right: calc($space-1 / 2);
+
+    @include transition-base;
+
+    &:checked {
+        background-color: $secondary !important;
+        border: 1px solid $secondary !important;
+
+        @include transition-base;
+
+        &::after {
+            @include transition-base;
+
+
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 1.5px;
+            width: 5px;
+            height: 8px;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+            border-color: white;
+            border-style: solid;
+        }
+    }
+}
+
+// React Select Custom CSS
+
+.custom-select__control {
+    @include input-base;
+    background-color: $bg-surface;
+    border: 2px solid $primary-soft !important;
+    border-radius: $radius-sm !important;
+    padding: 0;
+    height: 46.4px;
+
+    &.custom-select__control--is-focused, &:hover {
+        border-color: $secondary !important;
+        box-shadow: none !important;
+    }
+
+    &.custom-select__control--menu-is-open {
+        border-color: $secondary !important;
+    }
+}
+
+.custom-select__menu {
+    border-radius: $radius-sm !important;
+    box-shadow: 0 4px 6px hsla($primary-h, $primary-s, $primary-l, 0.2) !important;
+    background-color: $bg-surface !important;
+}
+
+.custom-select__option {
+    cursor: pointer !important;
+
+    &.custom-select__option--is-focused {
+        background-color: $secondary-soft !important;
+    }
+
+    &.custom-select__option--is-selected {
+        background-color: $secondary-soft !important;
+        color: $text-primary !important;
+    }
+}
+
+.custom-select__multi-value {
+    background-color: $secondary !important;
+    color: $bg-main !important;
+    border-radius: $radius-sm !important;
+}
+
+.custom-select__multi-value__label {
+    color: $bg-main !important;
+    font-size: $font-size-xs !important;
+}
+
+.custom-select__multi-value__remove {
+    cursor: pointer;
+    color: $bg-main !important;
+    &:hover {
+        color: $error-soft !important;
+        background: transparent !important;
+    }
+}

@@ -1,0 +1,242 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.listing-card {
+    width: calc(25% - #{$space-2});
+    max-width: 270px;
+    min-width: 250px;
+    height: 100%;
+    background: $bg-surface;
+    border-radius: $radius-md;
+    border: 3px solid transparent;
+    box-shadow: 0 0 0 1px $primary-soft;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.125s linear;
+    padding: $space-1;
+
+    @include respond-sm {
+        width: 100%;
+        max-width: none !important;
+        min-width: none !important;
+    }
+
+    &__status {
+        position: absolute;
+        bottom: 5px;
+        right: 5px;
+
+        display: flex;
+        align-items: center;
+
+        padding: calc($space-1 / 4) $space-1;
+        border-radius: $radius-sm;
+
+        &.pending {
+            background-color: color-mix(in srgb, $warning-soft 80%, white 20%);
+            color: color-mix(in srgb, $warning 90%, black 10%);
+        }
+
+        &.completed {
+            background-color: $success-soft;
+            color: $success;
+        }
+
+        &.danger {
+            background-color: color-mix(in srgb, $error-soft 50%, white 50%);
+            color: color-mix(in srgb, $error 90%, black 10%);
+        }
+    }
+
+    p {
+        margin: 0;
+    }
+
+    &:hover {
+        background-color: $bg-layer;
+        border-color: $secondary;
+        box-shadow: 0 0 0 1px $primary-soft;
+    }
+
+    @include respond-lg {
+        width: calc(33.333% - #{$space-2});
+    }
+
+    @include respond-md {
+        width: calc(50% - #{$space-2});
+    }
+
+    @include respond-sm {
+        width: 100%;
+    }
+
+    &__image {
+        width: 100%;
+        height: 180px;
+        background: $bg-layer;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: $radius-sm;
+        }
+    }
+
+    &__content {
+        padding: $space-1;
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        &__title {
+            font-size: $font-size-xl;
+            font-weight: 600;
+            color: $text-primary;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
+        &__location {
+            font-size: $font-size-xs;
+            color: $text-muted;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: flex;
+            justify-content: flex-start;
+
+            svg {
+                font-size: inherit;
+                margin-right: 0;
+                min-height: 1.1em;
+                min-width: 1.1em;
+            }
+        }
+
+        &__category {
+            font-size: $font-size-xs;
+            color: $text-muted;
+
+            display: flex;
+            align-items: center;
+
+            svg {
+                margin-right: 0;
+            }
+        }
+
+        &__row {
+            display: flex;
+            align-items: center;
+            gap: calc($space-1 / 2);
+
+            .for {
+                margin: 0;
+                color: $text-muted;
+            }
+
+            &__price {
+                font-size: $font-size-md;
+                font-weight: 800;
+                color: $secondary;
+                margin: 0;
+            }
+
+            &__quantity-unit {
+                display: flex;
+                gap: 0.25rem;
+                font-size: $font-size-sm;
+                color: $text-secondary;
+
+                .quantity {
+                    font-weight: 500;
+                }
+
+                .unit {
+                    opacity: 0.7;
+                }
+            }
+        }
+    }
+}
+
+// ── Unassigned Listing Card Variant ─────────────────────────────────────
+.listing-card--unassigned {
+    box-shadow: 0 0 0 1px $primary-soft;
+    
+    .listing-card__link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        transition: 0.125s linear;
+        
+        &:hover {
+            background-color: $bg-layer;
+            border-color: $secondary;
+            border-radius: $radius-md;
+            box-shadow: 0 0 0 1px $primary-soft;
+        }
+    }
+
+    .listing-card__re-request-btn {
+        @include button-primary;
+        width: 100%;
+        margin-top: $space-1;
+        padding: $space-1;
+        font-size: $font-size-sm;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc($space-1 / 2);
+
+        .hugeicons-icon {
+            width: 1em !important;
+            height: 1em !important;
+            margin: 0 !important;
+        }
+
+        &.spinning .hugeicons-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    .listing-card__assign-btn {
+        @include button-secondary;
+        width: 100%;
+        margin-top: calc($space-1 / 2);
+        padding: $space-1;
+        font-size: $font-size-sm;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc($space-1 / 2);
+
+        .hugeicons-icon {
+            width: 1em !important;
+            height: 1em !important;
+            margin: 0 !important;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+

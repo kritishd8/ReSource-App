@@ -1,0 +1,89 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.dashboard__alert {
+    width: 100%;
+    background-color: $warning-soft; // warning bg
+    color: $text-primary;
+    padding: $space-2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-1;
+
+    p {
+        font-size: $font-size-sm;
+        margin: 0;
+    }
+
+    button {
+        font-size: $font-size-sm;
+        padding: 0;
+        padding-left: $space-1;
+        @include button-as-link;
+    }
+
+    &.danger {
+        background-color: color-mix(in srgb, $error 20%, $bg-surface 80%);
+    }
+}
+
+.dashboard__content {
+    padding: $space-3 $space-4;
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1 $space-2;
+    }
+}
+
+.dashboard__listings {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+}
+
+.dashboard__heading {
+    font-size: $font-size-xl;
+    font-weight: 600;
+    color: $primary;
+
+    &-container {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &-btns {
+        display: flex;
+        gap: $space-1;
+
+        .btn {
+            @include button-as-link;
+            padding: 0;
+
+            svg {
+                width: $font-size-xl;
+                height: $font-size-xl;
+            }
+        }
+    }
+}
+
+
+
+.dashboard__listing-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    // margin-bottom: $space-4;
+}
+
+.dashboard__users-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+}

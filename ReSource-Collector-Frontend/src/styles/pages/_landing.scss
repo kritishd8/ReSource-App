@@ -1,0 +1,472 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.landing {
+    padding: $space-4;
+
+    @include respond-lg {
+        padding: $space-4 $space-3;
+    }
+
+    @include respond-md {
+        padding: $space-1 $space-2;
+    }
+
+    @include respond-sm {
+        padding: $space-2;
+    }
+
+    &__container {
+        display: flex;
+        gap: $space-4;
+        align-items: center;
+        justify-content: space-between;
+
+        @include respond-lg {
+            flex-direction: column;
+            gap: $space-3;
+        }
+    }
+
+    &__left {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: $space-3;
+    }
+
+    &__subtitle-sm {
+        font-size: $font-size-md;
+        color: $text-primary;
+        margin-bottom: 0;
+    }
+
+    &__hero-container {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+        width: max-content;
+    }
+
+    &__hero {
+        font-size: $font-size-hero;
+        font-weight: 800;
+        color: $primary;
+        line-height: 1.1;
+
+        @include respond-sm {
+            font-size: 2.5rem;
+        }
+    }
+
+    &__subtitle-xl {
+        font-size: $font-size-xl;
+        color: $text-primary;
+        width: 60%;
+
+        @include respond-sm {
+            font-size: $font-size-md;
+        }
+    }
+
+    &__email {
+        display: flex;
+        gap: $space-2;
+        margin-top: $space-2;
+        border: 4px solid $secondary;
+        border-radius: $radius-full;
+        padding: 4px;
+
+        @include transition-base;
+
+        &:hover,
+        &.active {
+            background-color: $bg-surface;
+            @include transition-base;
+        }
+
+        &-input {
+            flex: 1;
+            padding: none;
+            border: none;
+            border-radius: $radius-full;
+            background: transparent;
+            font-size: $font-size-sm;
+            outline: none;
+            padding-left: $space-3;
+
+            &::placeholder {
+                color: $secondary;
+            }
+        }
+
+        &-btn {
+            @include button-primary;
+            border-radius: $radius-full;
+            padding: $space-1 $space-3;
+
+            svg {
+                margin-right: 0;
+            }
+        }
+
+        @include respond-sm {
+            input {
+                display: none;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+
+    &__right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        @include respond-lg {
+            display: none;
+        }
+    }
+
+    &__image {
+        width: 100%;
+        max-height: 600px;
+        border-radius: $radius-md;
+        object-fit: cover;
+
+        @include respond-md {
+            width: 100%;
+            max-height: 400px;
+        }
+    }
+}
+
+/* ================= OUR STORY ================= */
+.story {
+    position: relative;
+    background: url("../../assets/our-story.jpg") center / cover no-repeat;
+    background-color: $primary-soft;
+    color: $text-primary;
+    margin: $space-4;
+    border-radius: $radius-md;
+
+    @include respond-lg {
+        margin: $space-3;
+    }
+
+    @include respond-sm {
+        margin: $space-1;
+    }
+}
+
+.story__overlay {
+    background: linear-gradient(
+        to top,
+        hsla($bg-h, $bg-s, $bg-l, 1),
+        hsla($bg-h, $bg-s, $bg-l, 0.4)
+    );
+    padding: $space-4;
+    border-radius: inherit;
+
+    @include respond-sm {
+        padding: $space-4 $space-3;
+    }
+}
+
+.story__content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.story__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+
+    @include respond-md {
+        grid-template-columns: 1fr;
+    }
+}
+
+.story__label {
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.story__headline {
+    color: $primary;
+    font-size: $font-size-2xl;
+    font-weight: 700;
+    line-height: $line-height-tight;
+}
+
+.story__right p {
+    line-height: $line-height-loose;
+    margin-bottom: $space-1;
+}
+
+.story__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-3;
+    margin-top: $space-4;
+
+    @include respond-md {
+        grid-template-columns: 1fr;
+    }
+}
+
+.story__stat-value {
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $secondary;
+}
+
+.story__stat-label {
+    font-size: $font-size-sm;
+    opacity: 0.85;
+}
+
+/* ================= OUR PARTNERS ================= */
+.partners {
+    padding: $space-4;
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-1;
+
+        .partners__header {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            margin-bottom: $space-2;
+        }
+    }
+}
+
+.partners__header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto $space-4;
+}
+
+.partners__label {
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.partners__title {
+    font-size: $font-size-2xl;
+    font-weight: 700;
+}
+
+.partners__subtitle {
+    color: $text-secondary;
+}
+
+.partners__bento {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: $space-3;
+
+    @include respond-lg {
+        grid-template-columns: 1fr;
+    }
+
+    @include respond-sm {
+        gap: $space-1;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.partners__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-2;
+
+    @include respond-sm {
+        gap: $space-1;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.partner-card {
+    background: $bg-surface;
+    padding: $space-2;
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    h3 {
+        margin-top: $space-1;
+    }
+
+    button {
+        @include button-secondary;
+        align-self: flex-start;
+        width: 100%;
+    }
+}
+
+.partner-card--large {
+    gap: $space-2;
+}
+
+.partner-card--horizontal {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: row;
+    gap: $space-2;
+
+    .partner-card__image {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    @include respond-sm {
+        flex-direction: column;
+
+        .partner-card__image {
+            max-width: none;
+        }
+    }
+}
+
+.partner-card__image {
+    background-color: $bg-dark;
+    border-radius: $radius-md;
+}
+
+#doko-recyclers {
+    background: url("../../assets/partner-1.jpg") top / cover no-repeat;
+    background-color: $bg-dark;
+    height: 100%;
+    min-height: 200px;
+    max-height: 450px;
+}
+
+#blue-waste-nepal {
+    background: url("../../assets/partner-2.jpg") top / cover no-repeat;
+    background-color: $bg-dark;
+    min-height: 150px;
+}
+
+#ecocycle {
+    background: url("../../assets/partner-3.jpg") top / cover no-repeat;
+    background-color: $bg-dark;
+    min-height: 150px;
+}
+
+#green-loop {
+    background: url("../../assets/partner-4.jpg") top / cover no-repeat;
+    background-color: $bg-dark;
+    min-height: 200px;
+}
+
+/* ================= OUR VISION ================= */
+.vision {
+    padding: $space-4;
+
+    @include respond-lg {
+        padding: $space-3;
+    }
+
+    @include respond-sm {
+        padding: $space-2;
+    }
+}
+
+.vision__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-4;
+
+    @include respond-lg {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vision__label {
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.vision__image {
+    background: url("../../assets/our-vision.jpg") center / cover no-repeat;
+    background-color: $bg-dark;
+    border-radius: $radius-md;
+    min-height: 360px;
+
+    &.collector {
+        background: url("../../assets/driver-story.jpg") center / cover
+            no-repeat;
+    }
+}
+
+.vision__stats {
+    margin-top: $space-4;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-3;
+
+    @include respond-md {
+        grid-template-columns: 1fr;
+    }
+}
+
+.vision__stat-value {
+    font-size: $font-size-3xl;
+    font-weight: 700;
+    color: $primary;
+}
+
+.vision__stat-label {
+    color: $text-muted;
+}
+
+/* ===== Footer ===== */
+.landing-footer {
+    padding: $space-3 0;
+
+    &__container {
+        display: flex;
+        padding: 0 $space-4;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0;
+
+        @include respond-md {
+            flex-direction: column;
+            gap: $space-1;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &__brand {
+        font-weight: 700;
+        font-size: $font-size-lg;
+        color: $primary;
+    }
+
+    &__meta {
+        font-size: $font-size-sm;
+        color: $text-muted;
+    }
+}

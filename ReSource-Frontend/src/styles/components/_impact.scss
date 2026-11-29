@@ -1,0 +1,150 @@
+@use "../abstracts/variables"as *;
+@use "../abstracts/mixins"as *;
+
+.impact {
+
+    &__layout {
+        display: grid;
+        grid-template-columns: 0.5fr 1fr 1fr;
+        gap: $space-2;
+        align-items: start;
+
+        @include respond-lg {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__summary {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+        margin: 0;
+    }
+
+    &__card {
+        text-align: left;
+
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+
+        h4 {
+            font-size: $font-size-xs;
+            font-weight: 600;
+            color: $text-secondary;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: $font-size-xl;
+            font-weight: 600;
+            color: $primary-hover;
+            margin: 0;
+            line-height: $line-height-tight;
+            margin-bottom: $space-1;
+        }
+        
+        &--clickable {
+            cursor: pointer;
+
+            h4 {
+                display: flex;
+                align-items: center;
+                gap: calc($space-1 / 2);
+                
+                svg {
+                    color: $secondary;
+                }
+            }
+        }
+    }
+
+    &__chart {
+        background: $bg-surface;
+        box-shadow: inset 0 0 0 1px $primary-soft;
+        border-radius: $radius-md;
+        padding: $space-1;
+        height: 100%;
+        max-height: 260px;
+        overflow: hidden;
+        margin-top: $space-3;
+
+        @include respond-lg {
+            margin-top: 0;
+        }
+
+        &,
+        & * {
+            opacity: 1 !important;
+            transform: unset !important;
+            animation: unset !important;
+        }
+
+        canvas {
+            max-height: 200px;
+        }
+    }
+
+    &__recent {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 260px;
+        overflow: scroll;
+        scrollbar-width: thin;
+        scrollbar-color: transparent transparent;
+        
+        &:hover {
+            scrollbar-width: auto;
+            scrollbar-color: $secondary $bg-dark;
+        }
+
+        li {
+            padding: $space-1;
+            border-radius: $radius-sm;
+            background: $bg-surface;
+            font-size: $font-size-xs;
+            color: $text-primary;
+            box-shadow: inset 0 0 0 1px $primary-soft;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            strong {
+                font-weight: 600;
+                color: $primary;
+                display: flex;
+                align-items: center;
+
+                svg {
+                    margin: 0;
+                    margin-right: calc($space-1 / 2);
+                }
+            }
+
+            span {
+                font-size: $font-size-xs;
+                color: $text-secondary;
+                white-space: nowrap;
+            }
+        }
+    }
+
+    &__subtitle {
+        font-size: $font-size-xs;
+        font-weight: 600;
+        color: $text-secondary;
+        text-transform: uppercase;
+        margin-bottom: $space-1;
+    }
+
+    &__empty {
+        font-size: $font-size-xs;
+        color: $text-muted;
+        padding: $space-1 0;
+    }
+}

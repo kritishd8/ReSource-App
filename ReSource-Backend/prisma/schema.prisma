@@ -1,0 +1,278 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  recycler
+  moderator
+  admin
+}
+
+enum ListingStatus {
+  active
+  pending
+  completed
+}
+
+enum PickupStatus {
+  requested
+  searching
+  accepted
+  completed
+  cancelled
+}
+
+enum DeliveryStatus {
+  heading_to_pickup
+  picked_up
+  delivered
+  cancelled
+}
+
+enum PaymentStatus {
+  pending
+  paid
+}
+
+enum VehicleType {
+  bike
+  cycle
+  scooter
+  van
+}
+
+model User {
+  user_id       Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  password_hash String
+  phone         String?
+  address       String?
+  role          Role
+  created_at    DateTime @default(now())
+
+  profile_image String? // store URL or path
+  bio           String?
+
+  email_verified            Boolean   @default(false)
+  email_verification_token  String?
+  email_verification_expiry DateTime?
+
+  password_reset_token  String?
+  password_reset_expiry DateTime?
+
+  is_suspended      Boolean   @default(false)
+  suspended_at      DateTime?
+  suspended_by      Int?
+  suspension_reason String?
+
+  // Relations
+  listings        WasteListing[]
+  recyclerProfile Recycler?
+  notifications   Notification[]
+  push_tokens     PushToken[]
+
+  // Impact relations
+  sellerImpacts ImpactRecord[] @relation("SellerImpact")
+}
+
+model Recycler {
+  recycler_id Int @id @default(autoincrement())
+  user_id     Int @unique
+
+  org_name            String
+  accepted_categories String?
+  established_date    DateTime
+  website             String?
+  contact_email       String
+  contact_phone       String?
+
+  verified_status Boolean @default(false) // true if admin approved
+  document_path   String? // JSON string storing array of uploaded file paths
+
+  // Relations
+  user           User            @relation(fields: [user_id], references: [user_id])
+  pickupRequests PickupRequest[]
+  impactRecords  ImpactRecord[]
+}
+
+model Driver {
+  driver_id Int @id @default(autoincrement())
+
+  name          String
+  phone         String @unique
+  password_hash String
+
+  bio String?
+
+  photo    String?
+  location String
+
+  status String @default("idle")
+
+  vehicle_type   VehicleType
+  vehicle_name   String?
+  vehicle_number String?
+
+  active     Boolean @default(true)
+  created_by Int?
+
+  password_reset_token String?
+  password_reset_expiry DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  push_tokens PushToken[]
+  deliveries  Delivery[]
+}
+
+model WasteCategory {
+  category_id   Int            @id @default(autoincrement())
+  category_name String
+  description   String?
+  unit          String
+  listings      WasteListing[]
+  impactRecords ImpactRecord[]
+}
+
+model WasteListingImage {
+  image_id   Int      @id @default(autoincrement())
+  listing_id Int
+  image_url  String   @db.VarChar(255)
+  created_at DateTime @default(now())
+
+  listing WasteListing @relation(fields: [listing_id], references: [listing_id])
+}
+
+model WasteListing {
+  listing_id  Int @id @default(autoincrement())
+  user_id     Int
+  category_id Int
+
+  buyer_id Int?
+
+  title           String
+  description     String?
+  quantity        Decimal
+  unit            String // user-selected unit
+  price           Decimal? // optional price
+  delivery_charge Decimal @default(0) @db.Decimal(10, 2)
+  delivery_distance_km Decimal @default(0) @db.Decimal(10, 2)
+  pickup_location String
+  pickup_times    String // JSON string or readable text
+
+  status     ListingStatus @default(active)
+  created_at DateTime      @default(now())
+
+  // Relations
+  user           User                @relation(fields: [user_id], references: [user_id])
+  category       WasteCategory       @relation(fields: [category_id], references: [category_id])
+  images         WasteListingImage[]
+  pickupRequests PickupRequest[]
+}
+
+model PickupRequest {
+  pickup_id   Int @id @default(autoincrement())
+  listing_id  Int
+  recycler_id Int
+
+  pickup_status   PickupStatus @default(searching)
+  completion_time DateTime?
+
+  listing  WasteListing @relation(fields: [listing_id], references: [listing_id])
+  recycler Recycler     @relation(fields: [recycler_id], references: [recycler_id])
+
+  delivery    Delivery?
+  transaction Transaction?
+}
+
+model Delivery {
+  delivery_id Int  @id @default(autoincrement())
+  pickup_id   Int  @unique
+  driver_id   Int?
+
+  status DeliveryStatus @default(heading_to_pickup)
+
+  picked_up_at DateTime?
+  delivered_at DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  pickup PickupRequest @relation(fields: [pickup_id], references: [pickup_id])
+  driver Driver?       @relation(fields: [driver_id], references: [driver_id])
+}
+
+model Transaction {
+  transaction_id Int           @id @default(autoincrement())
+  pickup_id      Int           @unique
+  price          Decimal?
+  delivery_charge Decimal?     @db.Decimal(10, 2)
+  total_amount   Decimal?      @db.Decimal(10, 2)
+  payment_status PaymentStatus
+  completed_at   DateTime?
+
+  // Relations
+  pickup       PickupRequest @relation(fields: [pickup_id], references: [pickup_id])
+  impactRecord ImpactRecord?
+}
+
+model ImpactRecord {
+  impact_id      Int @id @default(autoincrement())
+  transaction_id Int @unique
+
+  user_id     Int
+  recycler_id Int
+  category_id Int
+
+  weight        Decimal
+  carbon_offset Decimal
+  record_date   DateTime @default(now())
+
+  // Relations
+  transaction Transaction @relation(fields: [transaction_id], references: [transaction_id])
+
+  seller   User     @relation("SellerImpact", fields: [user_id], references: [user_id])
+  recycler Recycler @relation(fields: [recycler_id], references: [recycler_id])
+
+  category    WasteCategory @relation(fields: [category_id], references: [category_id])
+}
+
+model Notification {
+  notification_id Int      @id @default(autoincrement())
+  user_id         Int
+  title           String
+  message         String
+  read            Boolean  @default(false)
+  created_at      DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [user_id])
+}
+
+model PushToken {
+  token_id   Int      @id @default(autoincrement())
+
+  user_id    Int?
+  driver_id  Int?
+
+  token      String   @unique
+  device     String?
+  created_at DateTime @default(now())
+
+  user   User?   @relation(fields: [user_id], references: [user_id])
+  driver Driver? @relation(fields: [driver_id], references: [driver_id])
+}

@@ -1,0 +1,622 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// ── Admin Controls (search + filter wrapper) ──────────────────────────────────
+.admin-controls {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    // ── Top row: search bar + mobile filter toggle ────────────────────────
+    &__top-row {
+        display: flex;
+        align-items: center;
+        gap: $space-1;
+
+        .admin-search-bar {
+            flex: 1;
+            max-width: none;
+        }
+    }
+}
+
+// ── Search Bar ────────────────────────────────────────────────────────────────
+.admin-search-bar {
+    display: flex;
+    align-items: center;
+    gap: calc($space-1 / 1.5);
+    background: $bg-surface;
+    border: 2px solid $primary-soft;
+    border-radius: $radius-md;
+    padding: 0 $space-1;
+    max-width: 560px;
+    transition: 0.125s linear;
+
+    // Make search bar responsive on smaller screens
+    @include respond-md {
+        max-width: none;
+        min-width: 0; // Allow shrinking
+    }
+
+    &:focus-within {
+        border-color: $secondary;
+        transition: 0.125s linear;
+    }
+
+    &__icon {
+        color: $text-muted;
+        flex-shrink: 0;
+        width: 1.1em !important;
+        height: 1.1em !important;
+        margin-right: 0 !important;
+    }
+
+    &__input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        font-size: $font-size-sm;
+        color: $text-primary;
+        padding: calc($space-1 / 1.25) 0;
+        outline: none;
+        font-family: $font-family-base;
+        min-width: 0; // Allow input to shrink
+
+        &::placeholder {
+            color: $text-disabled;
+        }
+    }
+
+    &__clear {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: $text-muted;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc($space-1 / 4);
+        border-radius: $radius-sm;
+        transition: 0.125s linear;
+        flex-shrink: 0;
+        line-height: 1;
+
+        &:hover {
+            color: $error;
+            background: $error-soft;
+            transition: 0.125s linear;
+        }
+
+        .hugeicons-icon {
+            width: 0.9em !important;
+            height: 0.9em !important;
+            margin: 0 !important;
+        }
+    }
+}
+
+// ── Mobile Filter Toggle Button ───────────────────────────────────────────────
+// Hidden on desktop (panel is always visible), shown on mobile/tablet
+.admin-filter-toggle {
+    @include button-secondary;
+    display: none;
+    align-items: center;
+    gap: calc($space-1 / 2);
+    font-size: $font-size-xs;
+    padding: calc($space-1 / 1.25) $space-1;
+    flex-shrink: 0;
+    white-space: nowrap;
+    position: relative;
+
+    @include respond-md {
+        display: inline-flex;
+    }
+
+    // Hide text only on mobile (small screens)
+    @include respond-sm {
+        .btn-text {
+            display: none;
+        }
+    }
+
+    &--active {
+        @include button-primary;
+        display: none;
+        align-items: center;
+        gap: calc($space-1 / 2);
+        font-size: $font-size-xs;
+        padding: calc($space-1 / 1.25) $space-1;
+        flex-shrink: 0;
+        white-space: nowrap;
+        position: relative;
+
+        @include respond-md {
+            display: inline-flex;
+        }
+
+        // Hide text only on mobile (small screens)
+        @include respond-sm {
+            .btn-text {
+                display: none;
+            }
+        }
+
+        .admin-filter-dot {
+            background: $bg-surface;
+        }
+    }
+
+    .hugeicons-icon {
+        width: 1em !important;
+        height: 1em !important;
+        margin: 0 !important;
+    }
+}
+
+// Small dot badge shown on filter toggle when filters are active
+.admin-filter-dot {
+    width: 7px;
+    height: 7px;
+    background: $warning;
+    border-radius: $radius-full;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+// ── Add / Create Button (sits next to search bar in top-row) ──────────────────
+// Desktop: icon only  |  Mobile/tablet: icon + "Add" text
+.admin-add-btn {
+    flex-shrink: 0;
+    gap: calc($space-1 / 2);
+    font-size: $font-size-xs;
+    padding: calc($space-1 / 1.25) $space-1;
+    white-space: nowrap;
+
+    &__label {
+        display: none; // hidden on desktop — icon only
+
+        @include respond-md {
+            display: inline; // shown on mobile/tablet
+        }
+    }
+
+    .hugeicons-icon {
+        width: 1.1em !important;
+        height: 1.1em !important;
+        margin: 0 !important;
+        flex-shrink: 0;
+    }
+}
+
+// ── Filter Panel ──────────────────────────────────────────────────────────────
+// Always visible on desktop; hidden on mobile/tablet unless --open is applied
+.admin-filter-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $space-2;
+    background: $bg-surface;
+    border: 2px solid $bg-layer;
+    border-radius: $radius-md;
+    padding: $space-2;
+
+    @include respond-sm {
+        gap: $space-1;
+    }
+
+    // On tablet/mobile: hidden by default, shown when toggled
+    @include respond-md {
+        display: none;
+        flex-direction: column;
+
+        &--open {
+            display: flex;
+            animation: adminFilterSlideIn 0.15s ease-out forwards;
+        }
+    }
+
+    @keyframes adminFilterSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+// ── Filter Group (label + options) ────────────────────────────────────────────
+.admin-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: calc($space-1 / 2);
+    min-width: 0;
+
+    &__label {
+        font-size: $font-size-xs;
+        font-weight: 600;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 3);
+
+        .hugeicons-icon {
+            width: 0.9em !important;
+            height: 0.9em !important;
+            margin-right: 0 !important;
+        }
+    }
+
+    &__options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc($space-1 / 2);
+    }
+
+    // Price range inputs inside a group
+    &__price-row {
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 2);
+    }
+
+    &__price-input {
+        @include input-base;
+        font-size: $font-size-xs;
+        padding: calc($space-1 / 1.5);
+        width: 90px;
+        flex: 1;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        -moz-appearance: textfield;
+    }
+
+    &__price-sep {
+        color: $text-muted;
+        font-size: $font-size-xs;
+        flex-shrink: 0;
+    }
+
+    &__price-apply {
+        @include button-secondary;
+        font-size: $font-size-xs;
+        padding: calc($space-1 / 1.5) $space-1;
+        white-space: nowrap;
+    }
+}
+
+// ── Status / Filter Pill Options ──────────────────────────────────────────────
+.admin-filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: calc($space-1 / 4);
+    font-size: $font-size-xs;
+    font-weight: 500;
+    padding: calc($space-1 / 1.75) $space-1;
+    border-radius: $radius-full;
+    border: 2px solid $bg-layer;
+    background: $bg-main;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: 0.125s linear;
+    white-space: nowrap;
+    user-select: none;
+    font-family: $font-family-base;
+
+    &:hover {
+        border-color: $primary-soft;
+        background: $primary-soft;
+        color: $text-primary;
+        transition: 0.125s linear;
+    }
+
+    &--active {
+        background: $secondary;
+        border-color: $secondary;
+        color: $bg-surface;
+        font-weight: 600;
+
+        &:hover {
+            background: $secondary-hover;
+            border-color: $secondary-hover;
+            color: $bg-surface;
+        }
+    }
+
+    // Colour variants for status meanings
+    // Note: Dynamic colors removed - all active pills use standard brand color
+
+    &--danger {
+        &.admin-filter-pill--active {
+            background: $error;
+            border-color: $error;
+        }
+    }
+}
+
+// ── Active filter chips row ───────────────────────────────────────────────────
+.admin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc($space-1 / 2);
+}
+
+.admin-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: calc($space-1 / 4);
+    background: $secondary-soft;
+    color: $secondary;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    padding: calc($space-1 / 4) calc($space-1 / 1.25);
+    border-radius: $radius-full;
+    border: 1.5px solid color-mix(in srgb, $secondary 25%, transparent 75%);
+    line-height: 1.4;
+
+    &__remove {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        color: $secondary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $radius-full;
+        transition: 0.125s linear;
+        line-height: 1;
+
+        &:hover {
+            color: $error;
+            background: transparent;
+            transition: 0.125s linear;
+        }
+
+        .hugeicons-icon {
+            width: 0.8em !important;
+            height: 0.8em !important;
+            margin: 0 !important;
+        }
+    }
+
+    &--clear-all {
+        @include button-as-link;
+        font-size: $font-size-xs;
+        color: $error;
+        padding: 0;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        &:hover {
+            color: color-mix(in srgb, $error 80%, black 20%);
+        }
+    }
+}
+
+// ── Results count ─────────────────────────────────────────────────────────────
+.admin-results-count {
+    font-size: $font-size-xs;
+    color: $text-muted;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: calc($space-1 / 4);
+    align-self: flex-end;
+
+    strong {
+        color: $primary;
+        font-weight: 600;
+    }
+}
+
+// ── Inline status badge (on list items) ──────────────────────────────────────
+.admin-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: calc($space-1 / 4);
+    font-size: $font-size-xs;
+    font-weight: 600;
+    padding: calc($space-1 / 4) calc($space-1 / 1.5);
+    border-radius: $radius-full;
+    line-height: 1.4;
+
+    &--active {
+        background: $success-soft;
+        color: $success;
+    }
+
+    &--suspended {
+        background: $error-soft;
+        color: $error;
+    }
+
+    &--inactive {
+        background: $bg-layer;
+        color: $text-muted;
+    }
+
+    &--verified {
+        background: $success-soft;
+        color: $success;
+    }
+
+    &--unverified {
+        background: $warning-soft;
+        color: color-mix(in srgb, $warning 80%, black 20%);
+    }
+
+    &--pending {
+        background: $warning-soft;
+        color: color-mix(in srgb, $warning 80%, black 20%);
+    }
+
+    &--completed {
+        background: $success-soft;
+        color: $success;
+    }
+}
+
+// ── Assign Driver Modal ──────────────────────────────────────────────
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-2;
+}
+
+.assign-driver-modal {
+    background: $bg-main;
+    border-radius: $radius-md;
+    width: 100%;
+    max-width: 520px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $space-2;
+        border-bottom: 2px solid $bg-layer;
+
+        h3 {
+            font-size: $font-size-lg;
+            font-weight: 600;
+            color: $primary;
+            margin: 0;
+        }
+    }
+
+    &__close {
+        @include button-as-link;
+        color: $text-muted;
+        padding: calc($space-1 / 2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $radius-sm;
+        transition: 0.125s linear;
+
+        &:hover {
+            color: $error;
+            background: $error-soft;
+            transition: 0.125s linear;
+        }
+
+        .hugeicons-icon {
+            width: 1.2em !important;
+            height: 1.2em !important;
+            margin: 0 !important;
+        }
+    }
+
+    &__status {
+        padding: $space-3 $space-2;
+        text-align: center;
+        color: $text-secondary;
+        font-size: $font-size-sm;
+        margin: 0;
+
+        &--error {
+            color: $error;
+        }
+    }
+
+    &__list {
+        overflow-y: auto;
+        padding: $space-1;
+        display: flex;
+        flex-direction: column;
+        gap: calc($space-1 / 2);
+    }
+
+    &__driver {
+        display: flex;
+        align-items: center;
+        gap: $space-1;
+        padding: $space-1;
+        border: 2px solid $bg-layer;
+        border-radius: $radius-sm;
+        transition: 0.125s linear;
+        &:hover {
+            border-color: $primary-soft;
+            transition: 0.125s linear;
+        }
+    }
+
+    &__driver-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        background: $bg-layer;
+    }
+
+    &__driver-info {
+        display: flex;
+        flex-direction: column;
+        gap: calc($space-1 / 3);
+        min-width: 0;
+        width: 100%;
+    }
+
+    &__driver-name {
+        font-size: $font-size-sm;
+        font-weight: 600;
+        color: $text-primary;
+    }
+
+    &__driver-meta {
+        font-size: $font-size-xs;
+        color: $text-muted;
+    }
+
+    &__driver-distance {
+        display: flex;
+        align-items: center;
+        gap: calc($space-1 / 4);
+        font-size: $font-size-xs;
+        color: $text-secondary;
+
+        .hugeicons-icon {
+            width: 0.85em !important;
+            height: 0.85em !important;
+            margin: 0 !important;
+            color: $text-muted;
+        }
+    }
+
+    &__assign-btn {
+        @include button-primary;
+        flex-shrink: 0;
+        font-size: $font-size-xs;
+        padding: calc($space-1 / 1.5) $space-1;
+        white-space: nowrap;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}

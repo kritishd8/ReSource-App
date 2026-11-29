@@ -1,0 +1,2 @@
+-- Intentionally left empty.
+-- This directory existed without a migration file and blocked Prisma from running later migrations.
